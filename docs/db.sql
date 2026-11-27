@@ -7,9 +7,9 @@ USE kc_db;
 CREATE TABLE users (
                        id BIGINT NOT NULL AUTO_INCREMENT COMMENT '用户ID',
                        username VARCHAR(64) NOT NULL COMMENT '用户名，第一版作为唯一标识',
-                       created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+                       created DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
                            COMMENT '创建时间',
-                       updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) comment '更新时间' on update current_timestamp,
+                       updated DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) comment '更新时间' on update current_timestamp,
                        PRIMARY KEY (id),
                        UNIQUE KEY uk_users_username (username)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '用户表';
@@ -21,7 +21,7 @@ CREATE TABLE messages (
                           sender_id BIGINT NOT NULL COMMENT '发送者ID',
                           receiver_id BIGINT NOT NULL COMMENT '接收者ID',
                           content VARCHAR(2000) NOT NULL COMMENT '纯文本消息内容',
-                          created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+                          created DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
                               COMMENT '服务端保存时间',
 
                           PRIMARY KEY (id),
