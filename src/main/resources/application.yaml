@@ -1,3 +1,31 @@
+server:
+  port: 8080
+
 spring:
   application:
     name: BIODemo
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/kc_db?connectionTimeZone=Asia/Shanghai
+    username: root
+    password: 123456
+    # 数据库连接池：适用于当前单机 Demo 的初始值
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+mybatis-plus:
+  configuration:
+    # 数据库 sender_id ↔ Java senderId
+    map-underscore-to-camel-case: true
+
+  global-config:
+    db-config:
+      # 使用数据库自增主键
+      id-type: auto
+
+logging:
+  level:
+    root: INFO
+    krap.com: INFO

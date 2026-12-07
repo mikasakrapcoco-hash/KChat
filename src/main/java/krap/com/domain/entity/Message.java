@@ -1,10 +1,12 @@
 package krap.com.domain.entity;
 
+import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 
 import java.time.LocalDateTime;
 
 @Data
+@TableName("message")
 public class Message {
 
     private Long id;
@@ -13,7 +15,10 @@ public class Message {
 
     private Long receiverId;
 
-    private String message;
+    private String content;
 
     private LocalDateTime created;
+
+    private String senderName;
+    private String receiverName;
 }
